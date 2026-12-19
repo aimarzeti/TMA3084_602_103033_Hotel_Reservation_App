@@ -10,6 +10,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'theme/maroon_themed.dart';
 import 'part1_input_widgets/slide_07_10_text_field.dart' as s07_10;
 import 'part1_input_widgets/form_demo/slide_11_14_form.dart' as s11_14;
 import 'part1_input_widgets/slide_15_16_checkbox.dart' as s15_16;
@@ -44,21 +45,53 @@ class DemoGroup {
 
 final List<DemoGroup> demoGroups = [
   DemoGroup('Part 1: Input widgets (slides 7 to 26)', [
-    SlideDemo('Slides 7 to 10', 'TextField: controller, decoration, keyboard, password', s07_10.main),
-    SlideDemo('Slides 11 to 14', 'Form and TextFormField validation', s11_14.main),
-    SlideDemo('Slides 15 and 16', 'Checkbox: CheckboxListTile, a list of bool, a Map', s15_16.main),
-    SlideDemo('Slides 17 and 18', 'Radio: RadioGroup and RadioListTile', s17_18.main),
+    SlideDemo(
+      'Slides 7 to 10',
+      'TextField: controller, decoration, keyboard, password',
+      s07_10.main,
+    ),
+    SlideDemo(
+      'Slides 11 to 14',
+      'Form and TextFormField validation',
+      s11_14.main,
+    ),
+    SlideDemo(
+      'Slides 15 and 16',
+      'Checkbox: CheckboxListTile, a list of bool, a Map',
+      s15_16.main,
+    ),
+    SlideDemo(
+      'Slides 17 and 18',
+      'Radio: RadioGroup and RadioListTile',
+      s17_18.main,
+    ),
     SlideDemo('Slide 19', 'SegmentedButton: choose one or many', s19.main),
     SlideDemo('Slides 20 to 22', 'Date picker and Time picker', s20_22.main),
     SlideDemo('Slides 23 and 24', 'Slider and RangeSlider', s23_24.main),
     SlideDemo('Slide 25', 'Switch and SwitchListTile', s25.main),
   ]),
   DemoGroup('Part 2: Dialogs and feedback (slides 28 to 42)', [
-    SlideDemo('Slides 28 to 30', 'AlertDialog: title, content, actions, the answer', s28_30.main),
-    SlideDemo('Slides 31 and 32', 'CupertinoAlertDialog (iOS style)', s31_32.main),
-    SlideDemo('Slides 33 to 36', 'Bottom sheets: modal and persistent', s33_36.main),
+    SlideDemo(
+      'Slides 28 to 30',
+      'AlertDialog: title, content, actions, the answer',
+      s28_30.main,
+    ),
+    SlideDemo(
+      'Slides 31 and 32',
+      'CupertinoAlertDialog (iOS style)',
+      s31_32.main,
+    ),
+    SlideDemo(
+      'Slides 33 to 36',
+      'Bottom sheets: modal and persistent',
+      s33_36.main,
+    ),
     SlideDemo('Slides 37 to 40', 'ExpansionPanelList: the rooms', s37_40.main),
-    SlideDemo('Slides 41 and 42', 'SnackBar: showSnackBar, action, floating', s41_42.main),
+    SlideDemo(
+      'Slides 41 and 42',
+      'SnackBar: showSnackBar, action, floating',
+      s41_42.main,
+    ),
   ]),
 ];
 
@@ -69,7 +102,8 @@ class MenuApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Lab 06 Lesson 08',
-      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      debugShowCheckedModeBanner: false,
+      theme: OldMoneyMaroonTheme.themeData(),
       home: const MenuPage(),
     );
   }
@@ -83,15 +117,27 @@ class MenuPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Lab 06 Lesson 08: slide demos'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
       ),
       body: ListView(
         children: [
           const ListTile(
             leading: Icon(Icons.info_outline),
             title: Text('Tap a row to run that demo'),
-            subtitle: Text('Hot restart (Ctrl+Shift+F5) comes back to this menu'),
+            subtitle: Text(
+              'Hot restart (Ctrl+Shift+F5) comes back to this menu',
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.asset(
+                'assets/images/suite.jpg',
+                height: 140,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
           ),
           for (final DemoGroup group in demoGroups) ...[
             Padding(
@@ -111,7 +157,9 @@ class MenuPage extends StatelessWidget {
           ],
           const ListTile(
             leading: Icon(Icons.folder_open),
-            title: Text('Part 3 (testing and CI) and Part 4 (Lab 6.1) are in hotel_reservation_app'),
+            title: Text(
+              'Part 3 (testing and CI) and Part 4 (Lab 6.1) are in hotel_reservation_app',
+            ),
             subtitle: Text('Open README.md for the slide-to-file table'),
           ),
         ],
