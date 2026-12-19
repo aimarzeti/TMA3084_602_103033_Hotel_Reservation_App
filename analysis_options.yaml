@@ -4,6 +4,7 @@ analyzer:
   errors:
     # The slides show the plain code; the tools may still suggest small style changes.
     unused_import: warning
+    deprecated_member_use: ignore
   exclude:
     - build/**
     - android/**
