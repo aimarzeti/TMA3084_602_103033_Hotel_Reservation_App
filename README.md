@@ -1,3 +1,5 @@
+[![Flutter CI](https://github.com/aimarzeti/TMA3084_602_103033_Hotel_Reservation_App/actions/workflows/flutter.yml/badge.svg)](https://github.com/aimarzeti/TMA3084_602_103033_Hotel_Reservation_App/actions/workflows/flutter.yml)
+
 # lesson_08_widgets
 
 A new Flutter project.
